@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+    <title>PolyOcu - 图片管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <img id="app-logo" src="../../logo/logo.png" alt="App Logo">
+            <h1>PolyOcu</h1>
+            <div class="directory-tree" id="directory-tree"></div>
+            <div class="controls">
+            </div>
+            <div id="settings-panel" class="settings-panel" style="display: none;">
+                <h2>应用设置</h2>
+                <button id="add-folder-btn">添加图片文件夹</button>
+                <button id="refresh-btn">刷新图片</button>
+                <button id="set-export-dir-btn">设置导出目录</button>
+                <button id="clear-root-dirs-btn">清除已添加目录</button>
+                <button id="close-settings-btn">关闭设置</button>
+            </div>
+            <div class="tag-management">
+                <h2>标签管理</h2>
+                <input type="text" id="new-tag-input" placeholder="新标签名">
+                <button id="add-tag-btn">添加标签</button>
+                <div id="tag-list"></div>
+            </div>
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="icon-button">⚙️</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="image-grid" id="image-grid"></div>
+            <div class="image-detail" id="image-detail" style="display: none;">
+                <button id="prev-image-btn" class="nav-button prev-button">&#10094;</button>
+                <img id="detail-image" src="" alt="">
+                <button id="next-image-btn" class="nav-button next-button">&#10095;</button>
+                <textarea id="detail-description" placeholder="图片描述"></textarea>
+                <div class="detail-tags" id="detail-tags"></div>
+                <div class="detail-actions">
+                    <button id="save-description-btn">保存描述</button>
+                    <button id="import-txt-description-btn">从TXT导入描述</button>
+                    <button id="export-photo-btn">导出照片</button>
+                    <button id="close-detail-btn">关闭</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
